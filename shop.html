@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Pink Rose — Shop | Luxury Beauty Products</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@200;300;400;500&family=Cinzel+Decorative:wght@300;400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div id="cur"></div>
+  <div id="cur2"></div>
+  <canvas id="petalCanvas"></canvas>
+  <div id="toasts"></div>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="ldr-bg"></div>
+    <div class="ldr-curtain"></div>
+    <div class="ldr-inner">
+      <div class="ldr-rose">🌸</div>
+      <div class="ldr-brand">Pink Rose Atelier</div>
+      <div class="ldr-track"><div class="ldr-fill"></div></div>
+      <div class="ldr-sub">Loading the beauty store…</div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-scrim" id="cartScrim" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-hd">
+      <div class="cart-title">🛒 Cart <span class="cart-n" id="cartN">0</span></div>
+      <button class="cart-x" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty"><div class="ce-icon">🌸</div><div class="ce-text">Your cart is empty</div></div>
+    </div>
+    <div class="cart-ft" id="cartFt" style="display:none">
+      <div class="cart-row"><span>Subtotal</span><span id="cSub">₹0</span></div>
+      <div class="cart-row"><span>Shipping</span><span id="cShip">₹0</span></div>
+      <div class="cart-row total"><span>Total</span><span id="cTotal">₹0</span></div>
+      <button class="cart-cta" onclick="toast('Checkout coming soon!','💳')">Checkout Securely →</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-orb">🌸</div>Pink <em>Rose</em>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-icon-btn" onclick="toast('Sign in coming soon!','👤')">👤</button>
+      <button class="nav-icon-btn" onclick="toast('Wishlist coming soon!','❤️')">❤️</button>
+      <button class="nav-icon-btn" onclick="openCart()" style="position:relative">🛒
+        <span class="n-badge" id="navBadge" style="display:none">0</span>
+      </button>
+      <a class="nav-cta" href="services.html">Book Now ✦</a>
+    </div>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <div class="par-banner" style="height:360px;margin-top:var(--nav)">
+    <img class="par-img" src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=1600&auto=format&fit=crop&q=80" alt="Shop"/>
+    <div class="par-overlay"></div>
+    <div class="par-content">
+      <div class="eyebrow" style="color:var(--gold2)">Beauty Store</div>
+      <h1 class="sr" style="color:#fff;font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:300;margin-top:.5rem">
+        Shop <em style="color:var(--p2)">Premium</em> Beauty
+      </h1>
+      <p class="sr" style="color:rgba(255,255,255,.7);font-size:.83rem;line-height:1.9;margin-top:.8rem;max-width:380px">
+        Curated skincare, makeup, hair care and gifting collections — all crafted to elevate your beauty ritual.
+      </p>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="sec" style="background:var(--bg)">
+    <div class="wrap">
+      <!-- Filter tabs — built by JS -->
+      <div class="filter-tabs" id="shopTabs"></div>
+      <!-- Product grid — built by JS -->
+      <div class="prod-grid" id="shopGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="ft-grid">
+        <div>
+          <div class="ft-logo">🌸 Pink <em>Rose</em></div>
+          <p class="ft-desc">Chennai's premier luxury beauty atelier & online beauty store. Crafted for the modern woman who deserves the very best.</p>
+          <div class="ft-nl">
+            <span class="ft-nl-lbl">Join Our Beauty Circle</span>
+            <div class="ft-nl-form">
+              <input type="email" placeholder="your@email.com"/>
+              <button onclick="toast('Subscribed! 🌸','✉️')">✦</button>
+            </div>
+          </div>
+        </div>
+        <div class="ft-col"><h4>Shop</h4><ul>
+          <li><a href="shop.html">Skincare</a></li>
+          <li><a href="shop.html">Makeup</a></li>
+          <li><a href="shop.html">Hair Care</a></li>
+          <li><a href="shop.html">Nail Care</a></li>
+          <li><a href="shop.html">Gift Sets</a></li>
+        </ul></div>
+        <div class="ft-col"><h4>Services</h4><ul>
+          <li><a href="services.html">Luxury Facials</a></li>
+          <li><a href="services.html">Hair Artistry</a></li>
+          <li><a href="services.html">Nail Studio</a></li>
+          <li><a href="services.html">Bridal Suite</a></li>
+          <li><a href="services.html">Spa Rituals</a></li>
+        </ul></div>
+        <div class="ft-col"><h4>Visit Us</h4><ul>
+          <li><a href="#">📍 12 Rose Garden Lane</a></li>
+          <li><a href="#">T. Nagar, Chennai 600017</a></li>
+          <li><a href="#">📞 +91 98765 43210</a></li>
+          <li><a href="#">✉️ hello@pinkrose.in</a></li>
+          <li><a href="#">Mon–Sat: 9am – 8pm</a></li>
+          <li><a href="#">Sunday: 10am – 6pm</a></li>
+        </ul></div>
+      </div>
+      <div class="ft-bottom">
+        <span>© 2024 Pink Rose Beauty Atelier. All rights reserved.</span>
+        <div class="ft-socs">
+          <a class="fts" href="#">fb</a><a class="fts" href="#">ig</a>
+          <a class="fts" href="#">yt</a><a class="fts" href="#">wa</a>
+        </div>
+        <span>Made with 🌸 in Chennai</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script>
+    // Shop page initialises after loader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('out');
+        buildShop();
+        initReveal();
+        setTimeout(doParallax, 200);
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
